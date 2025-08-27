@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout - GameZone Store</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <a href="index.html" class="logo"><i class="fas fa-gamepad"></i> GameZone</a>
+    <h2><i class="fas fa-shopping-cart"></i> Checkout</h2>
+  </header>
+
+  <!-- Resumo do Carrinho -->
+  <main class="checkout">
+    <h3>Resumo do Pedido</h3>
+    <div id="checkout-items"></div>
+
+    <div class="checkout-summary">
+      <p><strong>Total:</strong> R$ <span id="checkout-total">0,00</span></p>
+    </div>
+
+    <!-- Formulário Fake de Pagamento -->
+    <section class="checkout-form">
+      <h3>Informações de Entrega</h3>
+      <form id="payment-form">
+        <label><i class="fas fa-user"></i> Nome Completo</label>
+        <input type="text" required>
+
+        <label><i class="fas fa-map-marker-alt"></i> Endereço</label>
+        <input type="text" required>
+
+        <label><i class="fas fa-city"></i> Cidade</label>
+        <input type="text" required>
+
+        <label><i class="fas fa-mail-bulk"></i> CEP</label>
+        <input type="text" required>
+
+        <h3><i class="fas fa-credit-card"></i> Pagamento</h3>
+        <label>Número do Cartão</label>
+        <input type="text" maxlength="16" required>
+
+        <label>Validade</label>
+        <input type="text" placeholder="MM/AA" required>
+
+        <label>CVV</label>
+        <input type="text" maxlength="3" required>
+
+        <button type="submit" class="btn"><i class="fas fa-check"></i> Finalizar Compra</button>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    const checkoutItems = document.getElementById("checkout-items");
+    const checkoutTotal = document.getElementById("checkout-total");
+
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    let total = 0;
+
+    if (cart.length === 0) {
+      checkoutItems.innerHTML = "<p>Seu carrinho está vazio 😢</p>";
+    } else {
+      cart.forEach(item => {
+        const div = document.createElement("div");
+        div.classList.add("checkout-item");
+        div.innerHTML = `<p>${item.name} - R$ ${item.price.toFixed(2)} (x${item.qty})</p>`;
+        checkoutItems.appendChild(div);
+        total += item.price * item.qty;
+      });
+      checkoutTotal.textContent = total.toFixed(2);
+    }
+
+    document.getElementById("payment-form").addEventListener("submit", e => {
+      e.preventDefault();
+      alert("✅ Compra finalizada com sucesso! Obrigado por comprar na GameZone 🎮");
+      localStorage.removeItem("cart");
+      window.location.href = "index.html";
+    });
+  </script>
+</body>
+</html>

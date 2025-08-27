@@ -1,0 +1,213 @@
+:root {
+  --bg-light: #f9f9f9;
+  --bg-dark: #121212;
+  --text-light: #121212;
+  --text-dark: #f9f9f9;
+  --primary: #6a0dad; /* roxo */
+  --secondary: #00c896; /* verde */
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--bg-light);
+  color: var(--text-light);
+  transition: 0.3s;
+}
+
+body.dark {
+  background: var(--bg-dark);
+  color: var(--text-dark);
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--primary);
+  padding: 10px;
+  color: #fff;
+  flex-wrap: wrap;
+}
+
+.navbar .logo {
+  font-size: 1.2rem;
+  margin-right: 10px;
+}
+
+.search-bar {
+  flex: 1;
+  margin: 5px;
+  padding: 5px;
+  border-radius: 5px;
+  border: none;
+  min-width: 120px;
+}
+
+.cart {
+  background: var(--secondary);
+  padding: 5px 10px;
+  border-radius: 5px;
+  text-decoration: none;
+  color: white;
+}
+
+/* Menu lateral */
+.side-menu {
+  position: fixed;
+  left: -250px;
+  top: 0;
+  width: 200px;
+  height: 100%;
+  background: var(--primary);
+  color: white;
+  padding-top: 60px;
+  transition: 0.3s;
+  z-index: 10;
+}
+
+.side-menu.active {
+  left: 0;
+}
+
+.side-menu ul {
+  list-style: none;
+  padding: 0;
+}
+
+.side-menu ul li {
+  padding: 10px;
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+
+.side-menu ul li a {
+  color: white;
+  text-decoration: none;
+}
+
+/* Hero */
+.hero {
+  text-align: center;
+  padding: 50px 20px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: white;
+}
+
+.btn {
+  background: white;
+  color: var(--primary);
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* Categorias e Produtos */
+.categories .grid,
+.products .grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 15px;
+  padding: 20px;
+}
+
+.card, .product {
+  background: rgba(0,0,0,0.05);
+  padding: 15px;
+  text-align: center;
+  border-radius: 10px;
+}
+
+body.dark .card, 
+body.dark .product {
+  background: rgba(255,255,255,0.05);
+}
+
+.product img {
+  max-width: 100%;
+  height: auto;
+}
+
+.add-cart {
+  margin-top: 10px;
+  background: var(--secondary);
+  border: none;
+  padding: 10px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* Checkout */
+.checkout {
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.checkout-summary {
+  margin-top: 20px;
+  padding: 15px;
+  background: var(--secondary);
+  color: white;
+  border-radius: 5px;
+  text-align: center;
+}
+
+.checkout-form {
+  margin-top: 30px;
+}
+
+.checkout-form form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.checkout-form input {
+  padding: 10px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+/* ================== */
+/* 🔹 RESPONSIVIDADE */
+/* ================== */
+
+/* Tablet/PC */
+@media (min-width: 768px) {
+  .navbar {
+    flex-wrap: nowrap;
+  }
+
+  .checkout {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  #checkout-items {
+    flex: 2;
+  }
+
+  .checkout-form {
+    flex: 1;
+  }
+}
+
+/* Desktop grande */
+@media (min-width: 1200px) {
+  .hero h2 {
+    font-size: 2.2rem;
+  }
+
+  .products .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .categories .grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}

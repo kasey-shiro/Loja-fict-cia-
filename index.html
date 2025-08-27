@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GameZone Store</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <button id="menu-btn"><i class="fas fa-bars"></i></button>
+    <h1 class="logo"><i class="fas fa-gamepad"></i> GameZone</h1>
+    <input type="text" placeholder="Pesquisar periféricos..." class="search-bar">
+    <button id="theme-toggle"><i class="fas fa-moon"></i></button>
+    <a href="checkout.html" class="cart">
+      <i class="fas fa-shopping-cart"></i> <span id="cart-count">0</span>
+    </a>
+  </header>
+
+  <!-- Overlay -->
+  <div id="overlay"></div>
+
+  <!-- Menu lateral -->
+  <nav id="side-menu" class="side-menu">
+    <button id="close-menu"><i class="fas fa-times"></i></button>
+    <ul>
+      <li><a href="#"><i class="fas fa-keyboard"></i> Teclados</a></li>
+      <li><a href="#"><i class="fas fa-computer-mouse"></i> Mouses</a></li>
+      <li><a href="#"><i class="fas fa-headphones"></i> Headsets</a></li>
+      <li><a href="#"><i class="fas fa-desktop"></i> Monitores</a></li>
+      <li><a href="#"><i class="fas fa-chair"></i> Cadeiras Gamer</a></li>
+    </ul>
+  </nav>
+
+  <!-- Banner principal -->
+  <section class="hero">
+    <h2>Equipamentos Gamer de Última Geração</h2>
+    <p>Desempenho máximo para sua gameplay.</p>
+    <button class="btn">Ver Ofertas</button>
+  </section>
+
+  <!-- Categorias -->
+  <section class="categories">
+    <h3>Categorias</h3>
+    <div class="grid">
+      <div class="card"><i class="fas fa-desktop"></i> Monitores</div>
+      <div class="card"><i class="fas fa-keyboard"></i> Teclados</div>
+      <div class="card"><i class="fas fa-computer-mouse"></i> Mouses</div>
+      <div class="card"><i class="fas fa-headphones"></i> Headsets</div>
+      <div class="card"><i class="fas fa-chair"></i> Cadeiras</div>
+    </div>
+  </section>
+
+  <!-- Produtos -->
+  <section class="products">
+    <h3>Produtos em Destaque</h3>
+    <div class="grid">
+      <div class="product">
+        <img src="https://via.placeholder.com/150" alt="Teclado RGB">
+        <h4>Teclado Mecânico RGB</h4>
+        <p>R$ 499,00</p>
+        <button class="add-cart"><i class="fas fa-cart-plus"></i> Adicionar</button>
+      </div>
+      <div class="product">
+        <img src="https://via.placeholder.com/150" alt="Mouse Gamer">
+        <h4>Mouse Gamer 16000 DPI</h4>
+        <p>R$ 299,00</p>
+        <button class="add-cart"><i class="fas fa-cart-plus"></i> Adicionar</button>
+      </div>
+      <div class="product">
+        <img src="https://via.placeholder.com/150" alt="Headset">
+        <h4>Headset Surround 7.1</h4>
+        <p>R$ 399,00</p>
+        <button class="add-cart"><i class="fas fa-cart-plus"></i> Adicionar</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
